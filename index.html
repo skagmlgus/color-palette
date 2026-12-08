@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>컬러 팔레트 & 명도 대비 생성기</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>🎨 Palette &amp; Contrast</h1>
+  </header>
+
+  <main>
+    <!-- 1. 팔레트 생성 -->
+    <section class="panel" aria-labelledby="palette-title">
+      <h2 id="palette-title">팔레트 생성</h2>
+      <div class="controls">
+        <label class="field">
+          <span>기준 색</span>
+          <span class="color-input">
+            <input type="color" id="basePicker" aria-label="기준 색 선택" />
+            <input type="text" id="baseText" spellcheck="false" aria-label="기준 색 HEX 또는 RGB 입력" placeholder="#3B82F6 / rgb(59,130,246)" />
+          </span>
+        </label>
+        <label class="field">
+          <span>조화 규칙</span>
+          <select id="ruleSelect"></select>
+        </label>
+        <button id="randomBtn" class="btn primary" type="button">🎲 랜덤 <kbd>Space</kbd></button>
+      </div>
+      <p class="error" id="baseError" role="alert"></p>
+      <div id="palette" class="palette"></div>
+      <p class="hint">코드를 누르면 복사돼요. 🔒을 누르면 그 색은 다시 생성해도 유지돼요.</p>
+    </section>
+
+    <!-- 2. 명도 대비 검사 -->
+    <section class="panel" aria-labelledby="contrast-title">
+      <h2 id="contrast-title">명도 대비 검사</h2>
+      <div class="contrast-inputs">
+        <label class="field">
+          <span>글자색</span>
+          <span class="color-input">
+            <input type="color" id="fgPicker" aria-label="글자색 선택" />
+            <input type="text" id="fgText" spellcheck="false" aria-label="글자색 HEX 또는 RGB 입력" />
+          </span>
+        </label>
+        <button id="swapBtn" class="btn" type="button" aria-label="글자색과 배경색 바꾸기">⇄</button>
+        <label class="field">
+          <span>배경색</span>
+          <span class="color-input">
+            <input type="color" id="bgPicker" aria-label="배경색 선택" />
+            <input type="text" id="bgText" spellcheck="false" aria-label="배경색 HEX 또는 RGB 입력" />
+          </span>
+        </label>
+        <div class="ratio" aria-live="polite">
+          <span class="ratio-label">대비 비율</span>
+          <strong id="ratioValue">-</strong>
+        </div>
+      </div>
+
+      <div class="contrast-body">
+        <div id="preview" class="preview">
+          <p class="preview-normal">일반 글자 미리보기입니다. 다람쥐 헌 쳇바퀴에 타고파. The quick brown fox.</p>
+          <p class="preview-large">큰 글자 Aa 24px</p>
+          <button type="button" class="preview-btn" tabindex="-1">버튼 예시</button>
+        </div>
+        <table class="results">
+          <thead><tr><th scope="col">항목</th><th scope="col">AA</th><th scope="col">AAA</th></tr></thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+      <div id="suggestion" class="suggestion" aria-live="polite"></div>
+    </section>
+
+    <!-- 3. 대비 매트릭스 -->
+    <section class="panel" aria-labelledby="matrix-title">
+      <h2 id="matrix-title">대비 매트릭스</h2>
+      <p class="hint">행 = 글자색, 열 = 배경색. 칸을 누르면 위 검사기에 적용돼요.</p>
+      <div class="matrix-wrap"><table id="matrix" class="matrix"></table></div>
+    </section>
+
+    <!-- 4. 내보내기 -->
+    <section class="panel" aria-labelledby="export-title">
+      <h2 id="export-title">내보내기</h2>
+      <div class="controls">
+        <label class="field">
+          <span>형식</span>
+          <select id="exportFormat">
+            <option value="css">CSS 변수</option>
+            <option value="tailwind">Tailwind 설정</option>
+            <option value="json">JSON</option>
+          </select>
+        </label>
+        <button id="exportCopyBtn" class="btn primary" type="button">복사</button>
+      </div>
+      <textarea id="exportText" readonly rows="8" aria-label="내보내기 코드"></textarea>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="color.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
